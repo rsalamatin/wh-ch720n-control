@@ -57,6 +57,7 @@ Git is not installed, so the agents could not use worktrees. Instead, each agent
     - Connect now reports success only after every setting has been read.
     - The headset streams now-playing metadata as `A5 01 …` and `A9 01 02 <len> <UTF-8 title> …`. The app ignores these frames, but at Debug level the raw bytes, **including track titles**, are written to the log. For that reason the default log level is now Information. Run with `--verbose` to get frame dumps when debugging the protocol.
   - **Third session** (all fixes applied): the user confirmed that every manual check passes, including Focus on Voice and the physical NC/Ambient button. The app connects in about 0.6 s after the handshake now that the auto power-off query is gone.
+- **Power off** on 2026-12-19, app 1.02: `24 03 01` switches the headset off. It ACKs the command before the link drops, so the app reports success. The bytes come from Gadgetbridge (`SonyProtocolImplV2.powerOff`), not the reference.
 - **Read-only hardware test:** `HeadphoneDeviceHardwareTests` (`[Explicit]`) runs the whole app path and prints the log.
 
 ## Next steps
