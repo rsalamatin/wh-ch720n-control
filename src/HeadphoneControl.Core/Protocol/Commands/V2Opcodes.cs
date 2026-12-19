@@ -22,6 +22,11 @@ internal static class V2Opcodes
     internal const byte BatteryNotify = 0x25;
     internal const byte BatterySingle = 0x00;
 
+    // From Gadgetbridge (sony/headphones/protocol/impl/v2/SonyProtocolImplV2.java, powerOff); not in the reference.
+    internal const byte PowerSet = 0x24;
+    internal const byte PowerOffSubtype = 0x03;
+    internal const byte PowerOffValue = 0x01;
+
     internal const byte EqualizerGet = 0x56;
     internal const byte EqualizerRet = 0x57;
     internal const byte EqualizerSet = 0x58;

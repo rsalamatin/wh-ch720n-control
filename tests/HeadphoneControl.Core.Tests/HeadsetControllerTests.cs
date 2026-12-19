@@ -497,6 +497,71 @@ public class HeadsetControllerTests
     }
 
     [Test]
+    public async Task WhenPoweredOffThenPowerOffCommandIsSentLast()
+    {
+        var headset = new FakeHeadset();
+        await using var controller = CreateController(headset);
+        await controller.ConnectAsync(CancellationToken.None);
+
+        await controller.PowerOffAsync(CancellationToken.None);
+
+        await Assert.That(Convert.ToHexString(headset.SentPayloads()[^1])).IsEqualTo("240301");
+    }
+
+    [Test]
+    public async Task WhenPoweredOffThenTransportIsReleased()
+    {
+        var headset = new FakeHeadset();
+        await using var controller = CreateController(headset);
+        await controller.ConnectAsync(CancellationToken.None);
+
+        await controller.PowerOffAsync(CancellationToken.None);
+
+        await Assert.That(headset.Transport.IsDisposed).IsTrue();
+    }
+
+    [Test]
+    public async Task WhenPoweredOffThenStateIsDisconnected()
+    {
+        var headset = new FakeHeadset();
+        await using var controller = CreateController(headset);
+        await controller.ConnectAsync(CancellationToken.None);
+
+        await controller.PowerOffAsync(CancellationToken.None);
+
+        await Assert.That(controller.State).IsEqualTo(DeviceState.Disconnected);
+    }
+
+    [Test]
+    public async Task WhenPowerOffIsNotAcknowledgedThenTheHeadsetStaysConnected()
+    {
+        var time = new FakeTimeProvider();
+        var headset = new FakeHeadset();
+        await using var controller = CreateController(headset, time);
+        await controller.ConnectAsync(CancellationToken.None);
+        headset.Transport.AutoAck = false;
+        headset.Transport.Responder = null;
+
+        var powerOff = controller.PowerOffAsync(CancellationToken.None);
+        await headset.WaitUntilSentAsync(0x24, Patience);
+        time.Advance(ProtocolSession.DefaultTimeout);
+        await IgnoreFailureAsync(powerOff);
+
+        await Assert.That(controller.State.Connection).IsEqualTo(ConnectionStatus.Connected);
+    }
+
+    [Test]
+    public async Task WhenNotConnectedThenPowerOffThrowsInvalidOperation()
+    {
+        var headset = new FakeHeadset();
+        await using var controller = CreateController(headset);
+
+        var act = () => controller.PowerOffAsync(CancellationToken.None);
+
+        await Assert.That(act).Throws<InvalidOperationException>();
+    }
+
+    [Test]
     public async Task WhenReconnectingThenANewTransportIsOpened()
     {
         var headsets = new Queue<FakeHeadset>([new FakeHeadset(), new FakeHeadset()]);

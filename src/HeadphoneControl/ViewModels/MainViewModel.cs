@@ -77,7 +77,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             band.PropertyChanged += OnEqualizerBandChanged;
         }
 
-        _connectionCommands = [ConnectCommand, DisconnectCommand, RefreshCommand];
+        _connectionCommands = [ConnectCommand, DisconnectCommand, PowerOffCommand, RefreshCommand];
         ConnectCommand.PropertyChanged += OnConnectCommandChanged;
 
         SetStatus(new Status(Strings.Get("Status_Ready"), StatusSeverity.Info));
@@ -109,12 +109,12 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ConnectionText), nameof(ConnectionSummary), nameof(IsConnected), nameof(IsConnectionFailed),
         nameof(IsConnecting), nameof(EmptyStateTitle), nameof(EmptyStateBody), nameof(ConnectButtonText), nameof(TrayToolTip))]
-    [NotifyCanExecuteChangedFor(nameof(ConnectCommand), nameof(DisconnectCommand), nameof(RefreshCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ConnectCommand), nameof(DisconnectCommand), nameof(PowerOffCommand), nameof(RefreshCommand))]
     public partial ConnectionStatus Connection { get; private set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsOperationRunning))]
-    [NotifyCanExecuteChangedFor(nameof(ConnectCommand), nameof(DisconnectCommand), nameof(RefreshCommand), nameof(CancelCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ConnectCommand), nameof(DisconnectCommand), nameof(PowerOffCommand), nameof(RefreshCommand), nameof(CancelCommand))]
     public partial bool IsBusy { get; private set; }
 
     [ObservableProperty]
@@ -291,6 +291,10 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     [RelayCommand(CanExecute = nameof(CanUseConnectedDevice))]
     private Task DisconnectAsync(CancellationToken cancellationToken) =>
         RunConnectionOperationAsync("Operation_Disconnect", _device.DisconnectAsync, () => Status.Info(Strings.Get("Status_Disconnected")), cancellationToken);
+
+    [RelayCommand(CanExecute = nameof(CanUseConnectedDevice))]
+    private Task PowerOffAsync(CancellationToken cancellationToken) =>
+        RunConnectionOperationAsync("Operation_PowerOff", _device.PowerOffAsync, () => Status.Info(Strings.Get("Status_PoweredOff")), cancellationToken);
 
     [RelayCommand(CanExecute = nameof(CanUseConnectedDevice))]
     private Task RefreshAsync(CancellationToken cancellationToken) =>

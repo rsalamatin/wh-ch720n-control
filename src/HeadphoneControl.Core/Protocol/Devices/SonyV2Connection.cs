@@ -110,6 +110,9 @@ internal sealed class SonyV2Connection : IAsyncDisposable
     public Task<long> SetDseeAsync(bool enabled, CancellationToken cancellationToken) =>
         SendAsync(_commands.SetDsee(enabled), cancellationToken);
 
+    public Task PowerOffAsync(CancellationToken cancellationToken) =>
+        SendAsync(_commands.PowerOff(), cancellationToken);
+
     public bool TryApplyNotification(DeviceState current, ReadOnlySpan<byte> payload, out DeviceState updated) =>
         _commands.TryApplyNotification(current, payload, out updated);
 

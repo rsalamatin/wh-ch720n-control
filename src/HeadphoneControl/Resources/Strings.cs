@@ -20,6 +20,8 @@ public static class Strings
 
     public static string AppTitle => Get(nameof(AppTitle));
     public static string Disconnect => Get(nameof(Disconnect));
+    public static string Power => Get(nameof(Power));
+    public static string PowerOff => Get(nameof(PowerOff));
     public static string Cancel => Get(nameof(Cancel));
     public static string Clear => Get(nameof(Clear));
     public static string Unknown => Get(nameof(Unknown));

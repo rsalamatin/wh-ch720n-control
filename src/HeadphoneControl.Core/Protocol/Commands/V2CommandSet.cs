@@ -50,6 +50,10 @@ public sealed partial class V2CommandSet
     public MdrRequest QueryBattery() =>
         Query(V2Opcodes.BatteryGet, V2Opcodes.BatterySingle, V2Opcodes.BatteryRet, V2Opcodes.BatterySingle);
 
+    /// <summary>Switches the headset off. It can only be switched on again with its own button.</summary>
+    public MdrRequest PowerOff() =>
+        Command(V2Opcodes.PowerSet, V2Opcodes.PowerOffSubtype, V2Opcodes.PowerOffValue);
+
     public MdrRequest QueryNoiseControl() =>
         Query(V2Opcodes.NoiseControlGet, V2Opcodes.NoiseControlSubtype, V2Opcodes.NoiseControlRet, null);
 

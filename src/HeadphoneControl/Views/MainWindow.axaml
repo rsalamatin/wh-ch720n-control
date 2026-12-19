@@ -146,7 +146,7 @@
                          IsVisible="{Binding IsOperationRunning}" />
         </Panel>
 
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" Margin="20,10,14,16">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto" Margin="20,10,14,16">
             <StackPanel Grid.Column="0" VerticalAlignment="Center">
                 <TextBlock Text="{Binding DeviceName}" FontSize="24" FontWeight="SemiBold"
                            FontFamily="Segoe UI Variable Display, Segoe UI, $Default" />
@@ -177,7 +177,20 @@
                 </StackPanel>
             </Panel>
 
-            <Button Grid.Column="2" x:Name="MoreButton" Classes="icon" VerticalAlignment="Center"
+            <!-- Opens a menu instead of acting at once: the headset can't be switched on again from here. -->
+            <Button Grid.Column="2" x:Name="PowerButton" Classes="icon" VerticalAlignment="Center"
+                    IsVisible="{Binding IsConnected}"
+                    AutomationProperties.Name="{x:Static res:Strings.Power}"
+                    ToolTip.Tip="{x:Static res:Strings.Power}">
+                <v:StrokeIcon Data="{x:Static v:Icons.Power}" Width="18" Height="18" StrokeThickness="2" />
+                <Button.Flyout>
+                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                        <MenuItem Header="{x:Static res:Strings.PowerOff}" Command="{Binding PowerOffCommand}" />
+                    </MenuFlyout>
+                </Button.Flyout>
+            </Button>
+
+            <Button Grid.Column="3" x:Name="MoreButton" Classes="icon" VerticalAlignment="Center"
                     AutomationProperties.Name="{x:Static res:Strings.MoreOptions}"
                     ToolTip.Tip="{x:Static res:Strings.MoreOptions}">
                 <v:StrokeIcon Data="{x:Static v:Icons.More}" IsFilled="True" Width="18" Height="18" />

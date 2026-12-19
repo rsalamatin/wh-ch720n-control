@@ -24,6 +24,8 @@ internal static class Icons
     public static Geometry Off { get; } = StreamGeometry.Parse(
         "M20 12 A8 8 0 1 1 4 12 A8 8 0 1 1 20 12 Z M6.5 17.5 L17.5 6.5");
 
+    public static Geometry Power { get; } = StreamGeometry.Parse("M12 3.5 V11.5 M7.5 6.4 A7.5 7.5 0 1 0 16.5 6.4");
+
     public static Geometry Chevron { get; } = StreamGeometry.Parse("M6 9 L12 15 L18 9");
 
     public static Geometry Reset { get; } = StreamGeometry.Parse("M4 12 A8 8 0 1 0 6.3 6.4 M4 4 V8 H8");

@@ -82,6 +82,17 @@ public sealed class HeadsetController : IHeadphoneDevice
             },
             cancellationToken);
 
+    public Task PowerOffAsync(CancellationToken cancellationToken) =>
+        RunConnectedAsync(
+            async (link, ct) =>
+            {
+                await link.PowerOffAsync(ct).ConfigureAwait(false);
+                _logger.LogInformation("{Name} acknowledged the power-off command", Name);
+                await ReleaseLinkAsync().ConfigureAwait(false);
+                Publish(DeviceState.Disconnected);
+            },
+            cancellationToken);
+
     public Task RefreshAsync(CancellationToken cancellationToken) =>
         RunConnectedAsync(
             async (link, ct) =>

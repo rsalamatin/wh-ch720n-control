@@ -15,6 +15,8 @@
   <data name="AppTitle" xml:space="preserve"><value>Headphone Control</value></data>
   <data name="Connect" xml:space="preserve"><value>Connect</value></data>
   <data name="Disconnect" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="Power" xml:space="preserve"><value>Power</value></data>
+  <data name="PowerOff" xml:space="preserve"><value>Turn off headphones</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Clear" xml:space="preserve"><value>Clear</value></data>
   <data name="Unknown" xml:space="preserve"><value>Unknown</value></data>
@@ -72,6 +74,7 @@
   <data name="Status_Ready" xml:space="preserve"><value>Ready.</value></data>
   <data name="Status_ConnectedFormat" xml:space="preserve"><value>Connected to {0}.</value></data>
   <data name="Status_Disconnected" xml:space="preserve"><value>Disconnected.</value></data>
+  <data name="Status_PoweredOff" xml:space="preserve"><value>Headphones turned off.</value></data>
   <data name="Status_Refreshed" xml:space="preserve"><value>Settings refreshed.</value></data>
   <data name="Status_Applied" xml:space="preserve"><value>Setting applied.</value></data>
   <data name="Status_EqualizerUnknown" xml:space="preserve"><value>Preset applied, but the equalizer could not be read back. Choose Refresh now in the ⋯ menu.</value></data>
@@ -81,6 +84,7 @@
 
   <data name="Operation_Connect" xml:space="preserve"><value>Connect</value></data>
   <data name="Operation_Disconnect" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="Operation_PowerOff" xml:space="preserve"><value>Turning off the headphones</value></data>
   <data name="Operation_Refresh" xml:space="preserve"><value>Refresh</value></data>
   <data name="Operation_NoiseControl" xml:space="preserve"><value>Changing noise control</value></data>
   <data name="Operation_EqualizerPreset" xml:space="preserve"><value>Changing equalizer preset</value></data>

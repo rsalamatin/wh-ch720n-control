@@ -37,6 +37,12 @@ public interface IHeadphoneDevice : IAsyncDisposable
 
     Task DisconnectAsync(CancellationToken cancellationToken);
 
+    /// <summary>
+    /// Switches the headset off and, once it has acknowledged, disconnects. Only the headset's own button can switch
+    /// it on again.
+    /// </summary>
+    Task PowerOffAsync(CancellationToken cancellationToken);
+
     Task RefreshAsync(CancellationToken cancellationToken);
 
     /// <summary>

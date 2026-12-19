@@ -104,4 +104,14 @@ public class V2CommandSetSafetyTests
 
         await Assert.That(request.Payload.Span[0]).IsEqualTo(PowerOffOnV1);
     }
+
+    [Test]
+    public async Task WhenPowerOffIsBuiltThenPayloadIsTheV2PowerOffCommand()
+    {
+        var commands = GoldenHandshake.CreateCommands();
+
+        var request = commands.PowerOff();
+
+        await Assert.That(Convert.ToHexString(request.Payload.Span)).IsEqualTo("240301");
+    }
 }

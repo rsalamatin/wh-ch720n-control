@@ -1108,6 +1108,27 @@ public class MainViewModelTests
     }
 
     [Test]
+    public async Task WhenPowerOffIsChosenThenDeviceIsPoweredOff()
+    {
+        var device = CreateDevice(ConnectedState());
+        using var viewModel = CreateViewModel(device);
+
+        await viewModel.PowerOffCommand.ExecuteAsync(null);
+
+        await device.Received(1).PowerOffAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Test]
+    public async Task WhenDisconnectedThenPowerOffCannotExecute()
+    {
+        var device = CreateDevice(DeviceState.Disconnected);
+
+        using var viewModel = CreateViewModel(device);
+
+        await Assert.That(viewModel.PowerOffCommand.CanExecute(null)).IsFalse();
+    }
+
+    [Test]
     public async Task WhenConnectIsRunningThenEmptyStateTitleShowsConnecting()
     {
         var device = CreateDevice(DeviceState.Disconnected);

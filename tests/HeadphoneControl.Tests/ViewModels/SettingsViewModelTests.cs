@@ -67,7 +67,7 @@ public class SettingsViewModelTests
     {
         var viewModel = CreateViewModel(ThemePreference.System);
 
-        await Assert.That(viewModel.VersionText).IsEqualTo(Strings.Format("Settings_VersionFormat", "1.00"));
+        await Assert.That(viewModel.VersionText).IsEqualTo(Strings.Format("Settings_VersionFormat", "1.02"));
     }
 
     [Test]

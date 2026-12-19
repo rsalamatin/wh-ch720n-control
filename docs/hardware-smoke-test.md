@@ -55,6 +55,12 @@ While connected, also check the window behaviour:
 - `⋯` → Settings… → Theme → Dark switches the colours at once and is still selected after a restart.
 - Tray → Exit closes the app and releases the headset.
 
+Power off (the `24 03 01` command comes from Gadgetbridge and is **not yet verified** on the WH-CH720N):
+
+- Power button → Turn off headphones: the headset switches off, the app shows `Not connected` without an alert, and
+  stays disconnected until the headset is switched on again. Run with `--verbose` to see whether the headset ACKs
+  the command before the link drops; if it doesn't, the app reports a failure although the headset switched off.
+
 Automatic connect (`⋯` → Settings… → Connect automatically, on by default):
 
 - With the headset on and connected to the PC for audio, start the app: it connects by itself about 2 s later

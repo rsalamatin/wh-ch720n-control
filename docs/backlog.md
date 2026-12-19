@@ -28,7 +28,7 @@ These ideas come from the original design plan (`plan.md`, deleted on 2026-09-28
   - Anything else is rejected before it reaches the socket.
   - This adds defence in depth on top of `V2CommandSet.FromHandshake`, the generation gate.
 - **Write pacing.** Keep consecutive setter writes at least about 300 ms apart, to protect the headset's settings storage. `HeadsetController` already debounces slider edits and drops edits that a newer one replaced; pacing would go there too.
-- **Never implement** firmware update, factory reset, power off, or pairing and multipoint management.
+- **Never implement** firmware update, factory reset, or pairing and multipoint management. (Power off was on this list until the user asked for it; it is sent only through the V2 gate, as `24 03 01`.)
 
 ## Protocol session
 Found in the refactor reviews; both predate the refactor and live in `ProtocolSession`:

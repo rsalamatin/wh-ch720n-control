@@ -7,6 +7,7 @@ It is built with C# / .NET 10, Avalonia UI and CommunityToolkit.Mvvm.
 ## Features
 
 - **Connection:** press **Connect** to open the control channel. The `⋯` menu holds Refresh now, Cancel operation, Disconnect, the firmware version and codec, and Diagnostics.
+- **Power off:** the power button in the header → Turn off headphones switches the headset off and disconnects. Use the headset's own button to switch it on again.
 - **Status:** battery level and charging in the header; firmware version and active codec in the `⋯` menu.
 - **Noise control:** Noise cancelling, Ambient sound or Off.
   - Ambient level 1–20.
